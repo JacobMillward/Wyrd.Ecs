@@ -182,7 +182,7 @@ public sealed partial class RendererSystem
         });
     }
 
-    /// <summary>A unit cube, uploaded synchronously at construction. Drawn in place of an unset (<c>default</c>) <see cref="Handle{T}"/>, or any handle still <see cref="LoadState.Loading"/> or gone <see cref="LoadState.Failed"/>, mirroring <see cref="PlaceholderTexture"/>.</summary>
+    /// <summary>A unit cube, uploaded synchronously at construction. Drawn in place of an unset (<c>default</c>) <see cref="Handle{T}"/>, or any handle still <see cref="LoadState.Loading"/> or gone <see cref="LoadState.Failed"/>.</summary>
     internal Mesh PlaceholderMesh { get; }
 
     private unsafe Mesh CreatePlaceholderMesh()
