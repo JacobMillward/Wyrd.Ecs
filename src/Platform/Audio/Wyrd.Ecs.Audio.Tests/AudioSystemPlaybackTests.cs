@@ -109,6 +109,7 @@ public class AudioSystemPlaybackTests
         var act = () => audio.Play(path);
 
         act.Should().NotThrow();
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(path);
     }
 
@@ -123,6 +124,7 @@ public class AudioSystemPlaybackTests
         var second = audio.Play(path);
 
         first.Should().NotBe(second);
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(path);
     }
 
@@ -148,6 +150,7 @@ public class AudioSystemPlaybackTests
         audio.Stop(playback);
 
         audio.IsPlaying(playback).Should().BeFalse();
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(path);
     }
 
@@ -162,6 +165,7 @@ public class AudioSystemPlaybackTests
         var act = () => audio.Stop(playback, TimeSpan.FromMilliseconds(50));
 
         act.Should().NotThrow();
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(path);
     }
 
@@ -201,6 +205,7 @@ public class AudioSystemPlaybackTests
         var act = () => audio.SetVolume(playback, 0.3f);
 
         act.Should().NotThrow();
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(path);
     }
 }

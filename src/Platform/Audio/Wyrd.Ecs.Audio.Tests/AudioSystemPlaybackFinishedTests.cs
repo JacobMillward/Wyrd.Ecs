@@ -126,6 +126,7 @@ public class AudioSystemPlaybackFinishedTests
 
         second.Index.Should().Be(first.Index);
         second.Generation.Should().Be(first.Generation + 1);
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(pathA);
         File.Delete(pathB);
     }

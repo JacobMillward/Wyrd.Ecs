@@ -53,6 +53,7 @@ public class AudioSystemFollowTests
         world.Update(TimeSpan.FromMilliseconds(16));
 
         audio.IsPlaying(playback).Should().BeTrue();
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(path);
     }
 
@@ -73,6 +74,7 @@ public class AudioSystemFollowTests
         world.Update(TimeSpan.FromMilliseconds(16));
 
         audio.IsPlaying(playback).Should().BeFalse();
+        world.RemoveSystem(audio); // closes streams still reading the file
         File.Delete(path);
     }
 }

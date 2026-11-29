@@ -51,6 +51,25 @@ public class AudioSystemHotPlugTests
         return path;
     }
 
+    // The abandoned decode holds the file open until it finishes, and Windows refuses to
+    // delete an open file.
+    private static async Task DeleteOnceReleased(string path)
+    {
+        var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(10);
+        while (true)
+        {
+            try
+            {
+                File.Delete(path);
+                return;
+            }
+            catch (IOException) when (DateTime.UtcNow < deadline)
+            {
+                await Task.Delay(50);
+            }
+        }
+    }
+
     [Fact]
     public async Task RemoveSystem_WhileLoadInFlight_FaultsWaitForLoadAsyncInsteadOfHanging()
     {
@@ -67,6 +86,6 @@ public class AudioSystemHotPlugTests
 
         var act = async () => await waitTask.WaitAsync(TimeSpan.FromSeconds(5));
         await act.Should().ThrowAsync<ObjectDisposedException>();
-        File.Delete(path);
+        await DeleteOnceReleased(path);
     }
 }
