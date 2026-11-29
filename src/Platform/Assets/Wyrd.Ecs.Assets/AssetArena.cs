@@ -34,6 +34,9 @@ public sealed class AssetArena<TKey, TAsset>
         public TaskCompletionSource? Completion;
     }
 
+    // Above zero so that default(Handle<TAsset>) never names a slot.
+    private const int FirstGeneration = 1;
+
     private readonly Lock _gate = new();
     private readonly List<Slot?> _slots = [];
     private readonly List<int> _generations = [];
@@ -69,9 +72,9 @@ public sealed class AssetArena<TKey, TAsset>
             }
 
             _slots.Add(slot);
-            _generations.Add(0);
+            _generations.Add(FirstGeneration);
             _keyToIndex[key] = _slots.Count - 1;
-            return new Handle<TAsset>(_slots.Count - 1, 0);
+            return new Handle<TAsset>(_slots.Count - 1, FirstGeneration);
         }
     }
 

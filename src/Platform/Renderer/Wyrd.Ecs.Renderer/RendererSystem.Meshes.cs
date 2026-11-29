@@ -182,7 +182,7 @@ public sealed partial class RendererSystem
         });
     }
 
-    /// <summary>A unit cube, uploaded synchronously at construction. Drawn in place of any <see cref="Handle{T}"/> still <see cref="LoadState.Loading"/> or gone <see cref="LoadState.Failed"/>, mirroring <see cref="PlaceholderTexture"/>.</summary>
+    /// <summary>A unit cube, uploaded synchronously at construction. Drawn in place of an unset (<c>default</c>) <see cref="Handle{T}"/>, or any handle still <see cref="LoadState.Loading"/> or gone <see cref="LoadState.Failed"/>, mirroring <see cref="PlaceholderTexture"/>.</summary>
     internal Mesh PlaceholderMesh { get; }
 
     private unsafe Mesh CreatePlaceholderMesh()
@@ -250,8 +250,8 @@ public sealed partial class RendererSystem
         return new Mesh(gpuVertexBuffer, gpuIndexBuffer, (uint)indices.Length, MeshBounds.ComputeLocal(vertices));
     }
 
-    private Mesh ResolveMesh(Handle<Mesh> handle) =>
-        GetMeshLoadState(handle) == LoadState.Loaded ? _meshArena.TryGet(handle)! : PlaceholderMesh;
+    internal Mesh ResolveMesh(Handle<Mesh> handle) =>
+        handle != default && GetMeshLoadState(handle) == LoadState.Loaded ? _meshArena.TryGet(handle)! : PlaceholderMesh;
 
     private void ResolveMeshes(World world)
     {

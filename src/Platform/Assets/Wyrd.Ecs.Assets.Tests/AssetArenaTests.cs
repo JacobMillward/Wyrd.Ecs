@@ -107,6 +107,18 @@ public class AssetArenaTests
     }
 
     [Fact]
+    public void Reserve_FirstHandle_IsNeverTheDefaultHandle()
+    {
+        var arena = new AssetArena<string, Sound>();
+
+        var handle = arena.Reserve("foo.wav", out _);
+
+        handle.Should().NotBe(default(Handle<Sound>));
+        var act = () => arena.GetState(default);
+        act.Should().Throw<InvalidOperationException>();
+    }
+
+    [Fact]
     public void GetState_InvalidHandle_Throws()
     {
         var arena = new AssetArena<string, Sound>();

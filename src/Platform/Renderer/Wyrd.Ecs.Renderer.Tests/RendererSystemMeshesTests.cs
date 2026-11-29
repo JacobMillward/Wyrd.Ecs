@@ -52,6 +52,15 @@ public class RendererSystemMeshesTests
     }
 
     [Fact]
+    public void ResolveMesh_DefaultHandle_ReturnsThePlaceholder()
+    {
+        var world = BuildWorldWithPlatform();
+        var renderer = world.GetSystem<RendererSystem>();
+
+        renderer.ResolveMesh(default).Should().BeSameAs(renderer.PlaceholderMesh);
+    }
+
+    [Fact]
     public async Task LoadModel_MissingFile_Throws()
     {
         var world = BuildWorldWithPlatform();
