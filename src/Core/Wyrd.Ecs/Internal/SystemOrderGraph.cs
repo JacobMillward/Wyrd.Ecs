@@ -1,6 +1,6 @@
-namespace Wyrd.Ecs.Internal;
+using Edge = Wyrd.Ecs.Internal.StableTopologicalSort.Edge<Wyrd.Ecs.Internal.OrderNode>;
 
-using Edge = StableTopologicalSort.Edge<OrderNode>;
+namespace Wyrd.Ecs.Internal;
 
 /// <summary>
 /// Resolves every Before/After edge declared across a system list - both fluent
