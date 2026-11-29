@@ -9,6 +9,9 @@
     <Nullable>enable</Nullable>
     <PublishAot>true</PublishAot>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Silk.NET.Core's native library resolver uses APIs that single-file publishing can't
+         verify statically. This smoke test verifies model loading through it at runtime. -->
+    <NoWarn>$(NoWarn);IL3000;IL3002</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
