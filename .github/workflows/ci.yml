@@ -112,6 +112,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     env:
       SDL_HINT_GPU_DRIVER: vulkan
+      # The audio tests carry the RequiresGpu category, and hosted runners have no audio device.
+      SDL_AUDIO_DRIVER: dummy
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
